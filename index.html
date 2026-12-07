@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<!-- ЭлектроАльп — концепт v2.1 (доработанный строгий вариант). Сохранить как index.html -->
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ЭлектроАльп — промышленный альпинизм и электромонтаж в Москве</title>
+<meta name="description" content="Высотные работы методом канатного доступа: герметизация, штукатурка, покраска, мойка, электромонтаж, такелаж, металлоконструкции, кондиционеры, силосы, АХП, чистка снега. Смена звена 8 часов — от 15 000 ₽. Москва, МО по договорённости.">
+<meta name="theme-color" content="#F3F1EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23151412'/%3E%3Cpath d='M35 8 17 36h11l-3 20 22-30H34l4-18z' fill='%23E8490F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===================== СИСТЕМА ===================== */
+:root{
+  --paper:#F3F1EB; --paper2:#EAE7DF; --card:#FCFBF7;
+  --ink:#151412; --ink2:#1E1C19; --ink3:#262320;
+  --mut:#6C675E; --mutD:#A29C92;
+  --line:#D9D5CA; --lineD:rgba(243,241,235,.15); --lineD2:rgba(243,241,235,.28);
+  --acc:#E8490F; --accText:#B23507; --accD:#FF6A2B;
+  --ok:#1E7A46; --err:#C0362C;
+  --body:'Inter',system-ui,sans-serif;
+  --disp:'Inter Tight','Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --navH:64px; --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip;scrollbar-color:var(--ink) var(--paper2);scrollbar-width:thin}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+svg{display:block}
+::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:var(--acc)}
+.container{max-width:1160px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:calc(var(--navH) + var(--sat) + 18px)}
+.sec{padding:112px 0}
+.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--disp);font-weight:600;letter-spacing:-.025em}
+h2{font-size:clamp(1.75rem,3.1vw,2.5rem);line-height:1.1}
+.eyebrow{font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.eyebrow b{color:var(--accText);font-weight:500}
+.eyebrow::after{content:"";flex:0 0 44px;height:1px;background:var(--line);transform-origin:left}
+.reveal.pre .eyebrow::after{transform:scaleX(0);transition:transform .7s ease .2s}
+.reveal.pre.in .eyebrow::after{transform:scaleX(1)}
+.lead{margin-top:18px;color:var(--mut);max-width:600px;font-size:16px}
+.sec-head{margin-bottom:52px}
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 14px var(--body);padding:13px 22px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:2px;text-decoration:none;transition:background .16s,color .16s,border-color .16s;white-space:nowrap;min-height:46px}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:transparent;border-color:var(--acc);color:var(--accText)}
+.btn-acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-acc:hover{background:#CF3F0B;border-color:#CF3F0B}
+.btn-inv{background:transparent;border-color:var(--lineD2);color:var(--paper)}
+.btn-inv:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn-sm{padding:9px 15px;font-size:13px;min-height:40px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+/* появление: контент виден по умолчанию, скрывается только когда JS готов его показать */
+.reveal.pre{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.6,.2,1)}
+.reveal.pre.in{opacity:1;transform:none}
+.show-all .reveal.pre{opacity:1!important;transform:none!important}
+.steps .reveal.pre:nth-child(2){transition-delay:.05s}.steps .reveal.pre:nth-child(3){transition-delay:.1s}
+.steps .reveal.pre:nth-child(4){transition-delay:.15s}.steps .reveal.pre:nth-child(5){transition-delay:.2s}
+/* ===================== ШАПКА ===================== */
+#header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);padding-top:var(--sat)}
+.nav-wrap{height:var(--navH);display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.logo-mark{width:24px;height:24px;flex:none}
+.logo-word{font:600 13px var(--mono);letter-spacing:.08em}
+.logo-word b{color:var(--accText);font-weight:500}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-link{position:relative;font:500 13px var(--body);color:var(--mut);text-decoration:none;padding:9px 12px;transition:color .15s}
+.nav-link::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.nav-link:hover{color:var(--ink)}
+.nav-link.active{color:var(--ink)}
+.nav-link.active::after{transform:scaleX(1)}
+.nav-phone{font:500 12.5px var(--mono);text-decoration:none;flex:none;border-bottom:1px solid transparent;transition:.15s}
+.nav-phone:hover{color:var(--accText);border-color:var(--acc)}
+.nav-cta{flex:none}
+#progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0}
+#burger{display:none;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);border-radius:2px;flex:none}
+#burger span{width:18px;height:1.5px;background:var(--ink);transition:transform .22s,opacity .18s}
+body.menu-open #burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+body.menu-open #burger span:nth-child(2){opacity:0}
+body.menu-open #burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#mnav{position:fixed;top:calc(var(--navH) + var(--sat));left:0;right:0;z-index:49;background:var(--paper);border-bottom:1px solid var(--line);padding:6px 24px 22px;display:none;opacity:0;transform:translateY(-8px);visibility:hidden;transition:.22s;max-height:calc(100dvh - var(--navH) - var(--sat));overflow-y:auto;overscroll-behavior:contain}
+body.menu-open #mnav{opacity:1;transform:none;visibility:visible}
+#mnav a.m-link{display:block;font:600 17px var(--disp);padding:14px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+#mnav a.m-link:hover{color:var(--accText)}
+#mnav .m-foot{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* ===================== ГЕРОЙ ===================== */
+#hero{padding:calc(var(--navH) + var(--sat) + 80px) 0 80px;border-bottom:1px solid var(--line);
+  background-image:linear-gradient(rgba(21,20,18,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(21,20,18,.045) 1px,transparent 1px);
+  background-size:96px 96px;background-position:center top}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:68px;align-items:start}
+.hero-eyebrow{font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:28px;display:flex;gap:13px;align-items:center;animation:heroIn .8s ease .05s both}
+.hero-eyebrow i{width:8px;height:8px;background:var(--acc);flex:none}
+h1{font-size:clamp(2.2rem,5.3vw,4.35rem);line-height:1.03;letter-spacing:-.032em;max-width:660px}
+h1 span{display:block}
+h1 .l1{animation:heroIn .85s ease .15s both}
+h1 .l2{animation:heroIn .85s ease .28s both}
+h1 .u{display:inline;box-shadow:inset 0 -.13em 0 var(--acc)}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-sub{margin-top:28px;color:var(--mut);font-size:17px;max-width:520px;animation:heroIn .85s ease .42s both}
+.hero-sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap;animation:heroIn .85s ease .56s both}
+.hero-note{margin-top:20px;font:400 11px var(--mono);letter-spacing:.05em;color:var(--mut);animation:heroIn .85s ease .7s both}
+/* чертёж */
+.draft{background:var(--card);border:1px solid var(--ink);position:relative;animation:heroIn .95s ease .5s both}
+.draft::before,.draft::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--acc)}
+.draft::before{top:-5px;left:-5px;border-right:none;border-bottom:none}
+.draft::after{bottom:-5px;right:-5px;border-left:none;border-top:none}
+.draft svg{width:100%;height:auto}
+.spec{border-top:1px solid var(--ink)}
+.spec-row{display:flex;justify-content:space-between;gap:14px;padding:11px 18px;border-bottom:1px solid var(--line);font:500 10.5px var(--mono);letter-spacing:.09em}
+.spec-row:last-child{border-bottom:none}
+.spec-row span{color:var(--mut)}
+.spec-row b{font-weight:500;text-align:right}
+.spec-row.hot b{color:var(--accText)}
+#fig{animation:descend 11s ease-in-out infinite alternate}
+@keyframes descend{from{transform:translateY(0)}to{transform:translateY(34px)}}
+/* факты */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-left:none;margin-top:72px;background:var(--card);animation:heroIn .85s ease .8s both}
+.fact{padding:24px 26px;border-left:1px solid var(--line);min-width:0}
+.fact-num{font:600 clamp(23px,3.2vw,32px)/1.1 var(--disp);letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fact-num em{font-style:normal;font-size:.55em;color:var(--mut)}
+.fact-num.acc{color:var(--accText);font-size:clamp(19px,2.4vw,25px)}
+.fact-label{font:400 10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+/* принципы */
+.strip{border-bottom:1px solid var(--line);background:var(--paper)}
+.strip-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.principle{display:flex;gap:11px;align-items:baseline;padding:17px 20px 17px 0;font:500 10.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.principle i{font-style:normal;color:var(--accText);flex:none}
+/* ===================== УСЛУГИ ===================== */
+#uslugi{border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin-bottom:10px}
+.tab{font:500 12px var(--mono);letter-spacing:.05em;color:var(--mut);padding:9px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.tab small{opacity:.6;margin-left:6px}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink);border-color:var(--acc)}
+.svc-list{border-top:1px solid var(--ink)}
+.svc-row{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) 148px 148px 46px;gap:20px;align-items:center;width:100%;text-align:left;padding:23px 10px;border-bottom:1px solid var(--line);transition:background .15s;animation:rowIn .32s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.svc-row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--acc);transform:scaleY(0);transition:transform .18s}
+.svc-row:hover{background:var(--card)}
+.svc-row:hover::before{transform:scaleY(1)}
+.svc-num{font:500 12px var(--mono);color:var(--mut);transition:color .15s}
+.svc-row:hover .svc-num{color:var(--accText)}
+.svc-main b{display:block;font:600 17.5px/1.3 var(--disp);letter-spacing:-.015em;transition:transform .18s}
+.svc-row:hover .svc-main b{transform:translateX(4px)}
+.svc-main small{display:block;font-size:13px;color:var(--mut);margin-top:6px;line-height:1.55}
+.svc-cat{font:400 10.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.svc-price{font:500 12px var(--mono);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.svc-price small{display:block;color:var(--mut);font-size:10px;margin-top:3px}
+.svc-arrow{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:.16s;justify-self:end}
+.svc-arrow svg{width:16px;height:16px;transition:transform .16s}
+.svc-row:hover .svc-arrow{background:var(--acc);border-color:var(--acc);color:#fff}
+.svc-row:hover .svc-arrow svg{transform:translateX(2px)}
+.list-note{margin-top:22px;font:400 11.5px var(--mono);color:var(--mut)}
+/* ===================== ЦЕНА ===================== */
+#ceny{background:linear-gradient(180deg,#1B1917,#131211);color:var(--paper);border-block:1px solid var(--ink)}
+#ceny .eyebrow{color:var(--mutD)}#ceny .eyebrow b{color:var(--accD)}#ceny .eyebrow::after{background:var(--lineD2)}
+#ceny .lead{color:var(--mutD)}
+.price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:68px;align-items:start}
+.price-label{font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mutD)}
+.price-big{font:600 clamp(2.6rem,5vw,4rem)/1 var(--disp);letter-spacing:-.035em;color:var(--accD);margin:14px 0 10px;font-variant-numeric:tabular-nums}
+.price-sub{color:var(--mutD);font-size:15px;max-width:430px}
+.incl{margin-top:34px;border-top:1px solid var(--lineD2)}
+.incl li{display:flex;gap:15px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--lineD);font-size:14.5px;list-style:none}
+.incl li i{font:500 13px var(--mono);font-style:normal;color:var(--accD);flex:none;width:16px}
+.incl li.ex{color:var(--mutD)}
+.incl li.ex i{color:var(--mutD)}
+.incl-cap{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mutD);margin:28px 0 6px}
+.console{background:var(--ink2);border:1px solid var(--lineD2);padding:30px}
+.console-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accD);padding-bottom:20px;border-bottom:1px solid var(--lineD2);margin-bottom:24px}
+.console-cap span{color:var(--mutD);letter-spacing:.1em}
+.c-field{margin-bottom:22px}
+.c-label{display:block;font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mutD);margin-bottom:10px}
+select,input[type=text],input[type=tel],textarea{width:100%;background:var(--ink3);border:1px solid var(--lineD2);border-radius:2px;padding:13px 14px;font:500 16px var(--body);color:var(--paper);transition:border-color .15s}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FF6A2B' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;cursor:pointer}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--accD)}
+textarea{resize:vertical;min-height:76px}
+.shift-row{display:flex;align-items:center;gap:18px}
+.stepper{display:flex;border:1px solid var(--lineD2);flex:none}
+.stepper button{width:46px;height:46px;display:grid;place-items:center;font:500 18px var(--mono);color:var(--accD);transition:background .15s}
+.stepper button:hover{background:var(--ink3)}
+.stepper button[disabled]{opacity:.3;pointer-events:none}
+.stepper output{width:54px;display:grid;place-items:center;font:500 16px var(--mono);border-inline:1px solid var(--lineD2);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:80px;height:2px;background:linear-gradient(90deg,var(--accD) var(--p,0%),var(--lineD2) var(--p,0%));cursor:pointer;border:none;padding:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--accD);border:none;border-radius:0;cursor:grab}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--accD);border:none;border-radius:0;cursor:grab}
+input[type=range]:focus{outline:none}
+.check-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid var(--lineD);cursor:pointer}
+.cr-t{font:500 14px var(--body)}
+.cr-s{display:block;font:400 10.5px var(--mono);color:var(--mutD);margin-top:4px}
+.cbox{position:relative;width:22px;height:22px;flex:none;border:1px solid var(--lineD2);transition:.15s}
+.cbox svg{position:absolute;inset:4px;width:12px;height:12px;color:#fff;opacity:0;transition:.15s}
+.check-row input{position:absolute;opacity:0;width:22px;height:22px}
+.check-row input:checked ~ .cbox{background:var(--acc);border-color:var(--acc)}
+.check-row input:checked ~ .cbox svg{opacity:1}
+.check-row input:focus-visible ~ .cbox{outline:2px solid var(--accD);outline-offset:2px}
+.calc-hint{font:400 11.5px/1.65 var(--mono);color:var(--mutD);padding:14px 0;border-top:1px solid var(--lineD)}
+.calc-hint b{color:var(--accD);font-weight:500}
+.calc-rows{border-top:1px solid var(--lineD2);padding-top:16px;display:grid;gap:9px;font:400 12px var(--mono)}
+.calc-rows div{display:flex;justify-content:space-between;gap:12px}
+.calc-rows span{color:var(--mutD)}
+.calc-rows b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.calc-total{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--lineD2);flex-wrap:wrap}
+#calcTotal{font:600 clamp(1.75rem,3vw,2.35rem)/1.1 var(--disp);letter-spacing:-.03em;color:var(--accD);font-variant-numeric:tabular-nums}
+#calcHour{font:400 11px var(--mono);color:var(--mutD)}
+.calc-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.calc-cta .btn-acc{flex:1;min-width:190px}
+.calc-disc{margin-top:18px;font:400 10.5px/1.65 var(--mono);color:var(--mutD)}
+/* ===================== ПОРЯДОК ===================== */
+#process{border-bottom:1px solid var(--line)}
+.proc-grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:76px;align-items:start}
+.proc-left{position:sticky;top:calc(var(--navH) + var(--sat) + 34px)}
+.proc-left .btn{margin-top:28px}
+.proc-note{margin-top:28px;font:400 10px var(--mono);letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr);gap:22px;padding:28px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:1px solid var(--ink)}
+.step-num{font:600 26px/1 var(--disp);letter-spacing:-.03em;color:var(--accText);font-variant-numeric:tabular-nums}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--mut)}
+.step-tag{display:inline-block;margin-top:14px;font:400 10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:5px 11px}
+.safety{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-left:none;margin-top:80px;background:var(--card)}
+.safe{padding:24px 26px;border-left:1px solid var(--line);min-width:0}
+.safe i{display:block;font:500 10.5px var(--mono);font-style:normal;color:var(--accText);margin-bottom:14px;letter-spacing:.13em}
+.safe b{display:block;font:600 15.5px/1.3 var(--disp);letter-spacing:-.015em;margin-bottom:8px}
+.safe p{font-size:12.5px;color:var(--mut);line-height:1.6}
+/* ===================== ГЕОГРАФИЯ ===================== */
+#geo{background:var(--paper2);border-bottom:1px solid var(--line)}
+.geo-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:76px;align-items:center}
+.geo-map{border:1px solid var(--line);background:var(--card);padding:24px;position:relative}
+.geo-map::before{content:"";position:absolute;top:-5px;left:-5px;width:9px;height:9px;border:1px solid var(--acc);border-right:none;border-bottom:none}
+.geo-map svg{width:100%;max-width:380px;margin:0 auto}
+.districts{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.dchip{font:400 11px var(--mono);letter-spacing:.07em;border:1px solid var(--line);padding:7px 12px;color:var(--mut);background:var(--card)}
+.geo-note{border-left:2px solid var(--acc);padding:4px 0 4px 20px;font-size:14.5px;color:var(--mut);margin-bottom:28px;max-width:520px}
+.geo-note b{color:var(--ink)}
+/* ===================== FAQ ===================== */
+#faq{border-bottom:1px solid var(--line)}
+.faq-list{max-width:840px;border-top:1px solid var(--ink)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;display:flex;align-items:center;gap:20px;text-align:left;padding:22px 4px;min-height:56px}
+.fq-n{font:500 11px var(--mono);color:var(--accText);flex:none}
+.fq-t{font:600 17px/1.3 var(--disp);letter-spacing:-.015em;flex:1}
+.fq-x{width:30px;height:30px;flex:none;border:1px solid var(--line);display:grid;place-items:center;transition:transform .25s,background .15s,border-color .15s,color .15s}
+.fq-x svg{width:12px;height:12px}
+.faq-item.open .fq-x{transform:rotate(45deg);background:var(--acc);border-color:var(--acc);color:#fff}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.2,.6,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden}
+.faq-a p{padding:0 4px 24px 51px;font-size:14.5px;color:var(--mut);max-width:720px}
+.faq-a b{color:var(--ink);font-weight:600}
+/* ===================== КОНТАКТЫ ===================== */
+#contacts{background:var(--paper2);border-top:1px solid var(--ink)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:68px;align-items:start}
+.c-phone{font:600 clamp(1.6rem,2.8vw,2.2rem)/1.1 var(--disp);letter-spacing:-.03em;text-decoration:none;display:inline-block;margin-top:32px;border-bottom:2px solid var(--acc);padding-bottom:3px;transition:color .15s;font-variant-numeric:tabular-nums}
+.c-phone:hover{color:var(--accText)}
+.c-rows{margin-top:32px;border-top:1px solid var(--line)}
+.c-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.c-row .cl{font:400 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);flex:none}
+.c-row .cv{font:500 14.5px var(--body);text-align:right}
+.c-row .cv a{text-decoration:none;border-bottom:1px solid transparent;transition:.15s}
+.c-row .cv a:hover{color:var(--accText);border-color:var(--acc)}
+.c-note{margin-top:24px;font-size:13.5px;color:var(--mut);max-width:430px}
+.c-wa{margin-top:20px}
+/* форма */
+.form-shell{background:var(--card);border:1px solid var(--ink);position:relative}
+.form-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 26px;border-bottom:1px solid var(--ink);font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase}
+.form-head span{color:var(--accText)}
+.lead-form{padding:26px;display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field label{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.field input,.field select,.field textarea{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B23507' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc)}
+.f-err{display:none;font:400 11.5px var(--mono);color:var(--err)}
+.field.err input,.field.err select,.field.err textarea{border-color:var(--err)}
+.field.err .f-err{display:block}
+.f-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.consent{display:flex;gap:12px;align-items:flex-start;cursor:pointer;position:relative}
+.consent input{position:absolute;opacity:0;width:22px;height:22px}
+.consent .box{width:22px;height:22px;flex:none;border:1px solid var(--line);background:#fff;display:grid;place-items:center;transition:.15s;margin-top:1px}
+.consent .box svg{width:12px;height:12px;color:#fff;opacity:0;transition:.15s}
+.consent input:checked ~ .box{background:var(--ink);border-color:var(--ink)}
+.consent input:checked ~ .box svg{opacity:1}
+.consent input:focus-visible ~ .box{outline:2px solid var(--acc);outline-offset:2px}
+.consent .c-text{font-size:12px;color:var(--mut);line-height:1.55}
+.submit-btn{width:100%;position:relative}
+.sb-spin{display:none;width:15px;height:15px;border:2px solid rgba(243,241,235,.35);border-top-color:var(--paper);border-radius:50%;animation:spin .7s linear infinite}
+.submit-btn.loading .sb-spin{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.form-success{display:none;padding:34px 28px 28px;text-align:center}
+.form-shell.sent .lead-form{display:none}
+.form-shell.sent .form-success{display:block;animation:rowIn .32s ease both}
+.ok-mark{width:54px;height:54px;margin:0 auto 18px;border:1px solid var(--ok);display:grid;place-items:center;color:var(--ok)}
+.ok-mark svg{width:22px;height:22px}
+.form-success h3{font-size:20px;margin-bottom:10px}
+.form-success h3 span{color:var(--accText)}
+.form-success>p{font-size:13.5px;color:var(--mut);max-width:370px;margin:0 auto}
+.order-summary{margin:20px 0;text-align:left;border:1px solid var(--line);padding:15px 17px;display:grid;gap:8px;font:400 12px var(--mono);background:#fff}
+.order-summary div{display:flex;justify-content:space-between;gap:14px}
+.order-summary span{color:var(--mut)}
+.order-summary b{font-weight:500;text-align:right;word-break:break-word}
+.success-actions{display:grid;gap:10px}
+.success-actions .btn{width:100%}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn-ok:hover{background:#166238;border-color:#166238;color:#fff}
+.link-again{margin-top:18px;font:400 12px var(--mono);color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.link-again:hover{color:var(--accText)}
+/* ===================== ПОДВАЛ ===================== */
+footer{background:var(--ink);color:var(--paper)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px;padding:58px 0 38px}
+.foot-brand p{margin-top:16px;font-size:13px;color:var(--mutD);max-width:290px}
+.foot-h{font:500 10px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--accD);margin-bottom:16px}
+.foot-list{list-style:none;display:grid;gap:10px}
+.foot-list a{font-size:13.5px;color:var(--mutD);text-decoration:none;transition:color .15s}
+.foot-list a:hover{color:var(--paper)}
+.foot-list .mono{font-size:12.5px}
+.foot-list span{font-size:13px;color:var(--mutD)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--lineD);padding:20px 0 calc(24px + var(--sab));font:400 11px var(--mono);color:var(--mutD)}
+.foot-tag{border:1px solid var(--lineD2);padding:5px 10px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
+/* ===================== МОДАЛКА / ТОСТ ===================== */
+#modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:18px;background:rgba(21,20,18,.55);opacity:0;visibility:hidden;transition:.22s}
+#modal.open{opacity:1;visibility:visible}
+#modal .form-shell{width:min(480px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;transform:translateY(16px);transition:transform .25s cubic-bezier(.2,.6,.2,1)}
+#modal.open .form-shell{transform:none}
+#modalClose{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);transition:.15s;flex:none}
+#modalClose:hover{border-color:var(--acc);color:var(--accText)}
+#modalClose svg{width:13px;height:13px}
+#toast{position:fixed;left:50%;bottom:calc(22px + var(--sab));transform:translate(-50%,12px);z-index:120;background:var(--ink);color:var(--paper);border-left:2px solid var(--acc);font:400 12px var(--mono);padding:13px 18px;opacity:0;visibility:hidden;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+/* ===================== АДАПТИВ ===================== */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:52px}
+  .draft{max-width:460px}
+  .price-grid,.contact-grid{grid-template-columns:1fr;gap:52px}
+  .proc-grid{grid-template-columns:1fr;gap:48px}
+  .proc-left{position:static}
+  .geo-grid{grid-template-columns:1fr;gap:48px}
+  .safety{grid-template-columns:repeat(2,1fr)}
+  .safe{border-top:1px solid var(--line)}
+  .safe:nth-child(-n+2){border-top:none}
+  .strip-in{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .nav-links,.nav-phone{display:none}
+  .nav-wrap{gap:12px}
+  .nav-cta{margin-left:auto}
+  #burger{display:flex}
+  #mnav{display:block}
+  .svc-row{grid-template-columns:38px minmax(0,1fr) 46px;grid-template-areas:"num main arrow" "num meta arrow";row-gap:9px;padding:20px 8px}
+  .svc-num{grid-area:num;align-self:start;padding-top:3px}
+  .svc-main{grid-area:main}
+  .svc-cat{display:none}
+  .svc-price{grid-area:meta;text-align:left;font-size:11px}
+  .svc-price small{display:inline;margin-left:8px}
+  .svc-arrow{grid-area:arrow;align-self:center}
+  .svc-main b{font-size:16.5px}
+}
+@media (max-width:760px){
+  .sec{padding:76px 0}
+  .container{padding:0 20px}
+  #hero{padding-top:calc(var(--navH) + var(--sat) + 52px);padding-bottom:64px;background-size:64px 64px}
+  .hero-sub{font-size:16px}
+  .facts{grid-template-columns:repeat(2,1fr);margin-top:56px}
+  .fact{border-top:1px solid var(--line);padding:20px}
+  .fact:nth-child(-n+2){border-top:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px;padding:48px 0 32px}
+  .f-two{grid-template-columns:1fr}
+  .faq-a p{padding-left:4px}
+  .step{grid-template-columns:50px minmax(0,1fr);gap:16px;padding:25px 0}
+  .step-num{font-size:23px}
+  .hero-cta .btn{flex:1}
+  .console{padding:24px 20px}
+  .lead-form{padding:22px 20px}
+  .form-head{padding:15px 20px}
+  .geo-map{padding:18px}
+  .c-row{flex-direction:column;align-items:flex-start;gap:6px}
+  .c-row .cv{text-align:left}
+  .draft{max-width:none}
+}
+@media (max-width:560px){
+  .container{padding:0 16px}
+  .nav-cta{padding:9px 12px;font-size:12.5px}
+  .logo-word{font-size:12px;letter-spacing:.06em}
+  .safety{grid-template-columns:1fr}
+  .safe{border-top:1px solid var(--line)}
+  .safe:first-child{border-top:none}
+  .strip-in{grid-template-columns:1fr}
+  .principle{padding:12px 0;border-bottom:1px solid var(--line)}
+  .principle:last-child{border-bottom:none}
+  .foot-grid{grid-template-columns:1fr}
+  .shift-row{flex-wrap:wrap}
+  .tabs{gap:2px 18px}
+  .fq-t{font-size:16px}
+  .faq-q{gap:14px}
+  .calc-cta .btn-acc,.calc-cta .btn-inv{min-width:0;width:100%}
+  .hero-eyebrow{font-size:9.5px;letter-spacing:.16em}
+}
+@media (max-width:370px){
+  .nav-wrap{gap:8px}
+  .logo-mark{width:22px;height:22px}
+  .logo{gap:7px}
+  .nav-cta{padding:9px 10px;font-size:12px}
+  #burger{width:38px;height:38px}
+  .fact{padding:16px 14px}
+  .svc-row{grid-template-columns:30px minmax(0,1fr) 42px;gap:12px}
+  .svc-arrow{width:40px;height:40px}
+  .console{padding:22px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal.pre{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l1.5 5-2.2 1.6a13 13 0 0 0 6.1 6.1L16 13.5l5 1.5v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 5.2 2 2 0 0 1 5 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.3c.5 2.6 3.1 5.2 5.7 5.7l1-1.5 2 1c-.4 1.5-1.9 2-3.4 1.5-3.1-1-5.6-3.5-6.6-6.6C7.2 6.9 7.7 5.4 9.2 5l1 2z"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ШАПКА -->
+<header id="header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#hero" aria-label="ЭлектроАльп — наверх">
+      <svg class="logo-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" fill="#151412"/><path d="M15 4 7.5 15H12l-1.3 8 8.8-12H14l2-7z" fill="#E8490F"/></svg>
+      <span class="logo-word">ЭЛЕКТРО<b>АЛЬП</b></span>
+    </a>
+    <nav class="nav-links" aria-label="Навигация">
+      <a class="nav-link" href="#uslugi" data-target="uslugi">Услуги</a>
+      <a class="nav-link" href="#ceny" data-target="ceny">Цены</a>
+      <a class="nav-link" href="#process" data-target="process">Порядок</a>
+      <a class="nav-link" href="#geo" data-target="geo">География</a>
+      <a class="nav-link" href="#faq" data-target="faq">Вопросы</a>
+      <a class="nav-link" href="#contacts" data-target="contacts">Контакты</a>
+    </nav>
+    <a class="nav-phone" href="tel:+79851458608">+7 985 145-86-08</a>
+    <button class="btn btn-sm nav-cta" type="button" data-order data-service="other">Заявка</button>
+    <button id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div id="progress"></div>
+</header>
+<div id="mnav">
+  <a class="m-link" href="#uslugi">Услуги</a>
+  <a class="m-link" href="#ceny">Цены и расчёт</a>
+  <a class="m-link" href="#process">Порядок работ</a>
+  <a class="m-link" href="#geo">География</a>
+  <a class="m-link" href="#faq">Вопросы</a>
+  <a class="m-link" href="#contacts">Контакты</a>
+  <div class="m-foot">
+    <a class="btn btn-ghost btn-sm" href="tel:+79851458608"><svg><use href="#i-phone"/></svg>+7 985 145-86-08</a>
+    <button class="btn btn-sm" type="button" data-order data-service="other">Заявка</button>
+  </div>
+</div>
+
+<!-- ГЕРОЙ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow"><i></i>Промальп · Электромонтаж · Такелаж — Москва</p>
+        <h1><span class="l1">Высотные работы</span><span class="l2"><span class="u">без лесов</span> и вышек</span></h1>
+        <p class="hero-sub">Канатный доступ к любой точке фасада, крыши и конструкций. Герметизация, покраска, электрика, монтаж кондиционеров, такелаж. Смена звена — <b>8 часов, от 15 000 ₽</b>. Смета фиксируется до начала работ.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#ceny">Рассчитать смену<svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="tel:+79851458608"><svg><use href="#i-phone"/></svg>+7 985 145-86-08</a>
+        </div>
+        <p class="hero-note">График 2/2 · по договорённости — без выходных</p>
+      </div>
+      <div class="draft" aria-label="Схема канатного доступа и параметры смены">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Чертёж: фасад, канатный доступ, звено альпинистов">
+          <g stroke="#151412" stroke-width="0.8">
+            <line x1="36" y1="28" x2="36" y2="272"/>
+            <line x1="31" y1="28" x2="41" y2="28"/><line x1="31" y1="272" x2="41" y2="272"/>
+            <path d="M36 28l-3 7h6zM36 272l-3-7h6z" fill="#151412" stroke="none"/>
+          </g>
+          <text x="27" y="152" font-family="JetBrains Mono,monospace" font-size="9" fill="#6C675E" transform="rotate(-90 27 152)" text-anchor="middle" letter-spacing="1.2">H — ЛЮБАЯ</text>
+          <rect x="56" y="28" width="196" height="244" fill="none" stroke="#151412" stroke-width="1.2"/>
+          <g stroke="#151412" stroke-width="0.5" opacity="0.32">
+            <line x1="105" y1="28" x2="105" y2="272"/><line x1="154" y1="28" x2="154" y2="272"/><line x1="203" y1="28" x2="203" y2="272"/>
+            <line x1="56" y1="89" x2="252" y2="89"/><line x1="56" y1="150" x2="252" y2="150"/><line x1="56" y1="211" x2="252" y2="211"/>
+          </g>
+          <g fill="none" stroke="#151412" stroke-width="0.8">
+            <rect x="70" y="46" width="22" height="28"/><rect x="119" y="46" width="22" height="28"/><rect x="168" y="46" width="22" height="28"/><rect x="217" y="46" width="22" height="28"/>
+            <rect x="70" y="108" width="22" height="28"/><rect x="119" y="108" width="22" height="28" fill="#151412" opacity="0.07"/><rect x="168" y="108" width="22" height="28"/><rect x="217" y="108" width="22" height="28"/>
+            <rect x="70" y="170" width="22" height="28"/><rect x="119" y="170" width="22" height="28"/><rect x="168" y="170" width="22" height="28" fill="#151412" opacity="0.07"/><rect x="217" y="170" width="22" height="28"/>
+            <rect x="70" y="230" width="22" height="28"/><rect x="119" y="230" width="22" height="28"/><rect x="168" y="230" width="22" height="28"/><rect x="217" y="230" width="22" height="28"/>
+          </g>
+          <line x1="16" y1="272" x2="324" y2="272" stroke="#151412" stroke-width="1.2"/>
+          <g stroke="#151412" stroke-width="0.7" opacity="0.45">
+            <line x1="30" y1="272" x2="22" y2="280"/><line x1="70" y1="272" x2="62" y2="280"/><line x1="110" y1="272" x2="102" y2="280"/><line x1="150" y1="272" x2="142" y2="280"/><line x1="190" y1="272" x2="182" y2="280"/><line x1="230" y1="272" x2="222" y2="280"/><line x1="270" y1="272" x2="262" y2="280"/><line x1="310" y1="272" x2="302" y2="280"/>
+          </g>
+          <line x1="252" y1="28" x2="272" y2="22" stroke="#151412" stroke-width="1"/>
+          <circle cx="272" cy="22" r="3" fill="none" stroke="#E8490F" stroke-width="1.4"/>
+          <line x1="272" y1="25" x2="272" y2="240" stroke="#E8490F" stroke-width="1.6"/>
+          <g transform="translate(272,196)">
+            <g id="fig" stroke="#151412" stroke-width="1.3" fill="none" stroke-linecap="round">
+              <circle cx="0" cy="-14" r="4.5" fill="#FCFBF7"/>
+              <path d="M-4.5 -16a4.5 4.5 0 0 1 9 0" stroke="#E8490F"/>
+              <line x1="0" y1="-9" x2="0" y2="6"/>
+              <path d="M0 6l-5 10M0 6l6 8"/>
+              <path d="M0 -4l-9 6"/>
+              <circle cx="0" cy="0" r="1.7" fill="#E8490F" stroke="none"/>
+            </g>
+          </g>
+          <text x="292" y="130" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6C675E" transform="rotate(90 292 130)" text-anchor="middle" letter-spacing="1.5">КАНАТНЫЙ ДОСТУП</text>
+          <text x="56" y="292" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6C675E" letter-spacing="1.5">ФАСАД · ПАНЕЛЬ / МОНОЛИТ</text>
+          <text x="324" y="292" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#B23507" text-anchor="end" letter-spacing="1.5">ЭА-01</text>
+        </svg>
+        <div class="spec">
+          <div class="spec-row"><span>СМЕНА</span><b>8 ЧАСОВ</b></div>
+          <div class="spec-row"><span>ЗВЕНО</span><b>2 АЛЬПИНИСТА</b></div>
+          <div class="spec-row"><span>ДОСТУП</span><b>КАНАТНЫЙ · 2 ЛИНИИ</b></div>
+          <div class="spec-row hot"><span>СТАВКА</span><b>ОТ 15 000 ₽ / СМЕНА</b></div>
+          <div class="spec-row"><span>ЗОНА</span><b>МОСКВА + МО*</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="fact-num">14</div><div class="fact-label">направлений работ</div></div>
+      <div class="fact"><div class="fact-num">08<em> ч</em></div><div class="fact-label">смена звена</div></div>
+      <div class="fact"><div class="fact-num">02</div><div class="fact-label">альпиниста в звене</div></div>
+      <div class="fact"><div class="fact-num acc">от 15 000<em> ₽</em></div><div class="fact-label">смена · снаряжение включено</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Принципы работы">
+  <div class="container strip-in">
+    <span class="principle"><i>+</i>Смета до старта</span>
+    <span class="principle"><i>+</i>Две линии страховки</span>
+    <span class="principle"><i>+</i>Наряд-допуск</span>
+    <span class="principle"><i>+</i>Фотоотчёт до / после</span>
+  </div>
+</div>
+
+<!-- УСЛУГИ -->
+<section id="uslugi" class="sec">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><b>01</b> Реестр работ</p>
+      <h2>Четырнадцать направлений.<br>Одна бригада.</h2>
+      <p class="lead">Высотка, фасад, электрика и такелаж — в одних руках, без поиска отдельных подрядчиков. Нажмите на строку, чтобы оставить заявку с уже выбранной услугой.</p>
+    </div>
+    <div class="tabs reveal" id="svcTabs" role="tablist" aria-label="Фильтр услуг"></div>
+    <div class="svc-list" id="svcList"></div>
+    <p class="list-note">Ставка единая: смена звена 8 часов — от 15 000 ₽. Материалы и спецтехника считаются отдельно.</p>
+  </div>
+</section>
+
+<!-- ЦЕНЫ -->
+<section id="ceny" class="sec">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><b>02</b> Ставка</p>
+      <h2>Одна прозрачная база</h2>
+      <p class="lead">Считаем от смены звена. Точную смету называем по фото или после осмотра — и не меняем в процессе.</p>
+    </div>
+    <div class="price-grid">
+      <div class="reveal">
+        <div class="price-label">Смена звена · 8 часов</div>
+        <div class="price-big">от 15 000 ₽</div>
+        <p class="price-sub">Два промышленных альпиниста, канатный доступ, полный комплект снаряжения и инструмента. ≈ 1 875 ₽ в час.</p>
+        <div class="incl-cap">Включено</div>
+        <ul class="incl">
+          <li><i>+</i>Работа звена из 2 альпинистов, 8 часов</li>
+          <li><i>+</i>Верёвки, страховка, спусковые устройства, СИЗ</li>
+          <li><i>+</i>Инструмент под задачу и организация доступа</li>
+          <li><i>+</i>Фотоотчёт «до / после» по этапам</li>
+        </ul>
+        <div class="incl-cap">Отдельно</div>
+        <ul class="incl">
+          <li class="ex"><i>−</i>Материалы: герметик, краска, крепёж, кабель</li>
+          <li class="ex"><i>−</i>Спецтехника, если без неё нельзя</li>
+          <li class="ex"><i>−</i>Срочность и ночь — коэффициент обсуждаем заранее</li>
+          <li class="ex"><i>−</i>Выезд за МКАД — по предварительной договорённости</li>
+        </ul>
+      </div>
+      <div class="console reveal">
+        <div class="console-cap">Расчёт смены <span>предварительно</span></div>
+        <div class="c-field">
+          <label class="c-label" for="calcService">Вид работ</label>
+          <select id="calcService" class="service-select"></select>
+        </div>
+        <div class="c-field">
+          <span class="c-label">Смены по 8 часов · звено 2 человека</span>
+          <div class="shift-row">
+            <div class="stepper">
+              <button id="stepMinus" type="button" aria-label="Меньше смен">−</button>
+              <output id="calcShiftVal" aria-live="polite">1</output>
+              <button id="stepPlus" type="button" aria-label="Больше смен">+</button>
+            </div>
+            <input type="range" id="calcRange" min="1" max="7" step="1" value="1" aria-label="Количество смен">
+          </div>
+        </div>
+        <label class="check-row">
+          <span><span class="cr-t">Срочный выезд / ночь</span><span class="cr-s">ориентировочно +20%, согласуем по телефону</span></span>
+          <input type="checkbox" id="tglUrgent"><span class="cbox"><svg><use href="#i-check"/></svg></span>
+        </label>
+        <label class="check-row">
+          <span><span class="cr-t">Объект в Подмосковье</span><span class="cr-s">выезд по предварительной договорённости</span></span>
+          <input type="checkbox" id="tglMO"><span class="cbox"><svg><use href="#i-check"/></svg></span>
+        </label>
+        <p class="calc-hint" id="calcHint">—</p>
+        <div class="calc-rows" id="calcRows"></div>
+        <div class="calc-total">
+          <div>
+            <div class="c-label" style="margin-bottom:6px">Предварительно</div>
+            <div id="calcTotal">от 15 000 ₽</div>
+          </div>
+          <div id="calcHour">≈ 1 875 ₽/час</div>
+        </div>
+        <div class="calc-cta">
+          <button class="btn btn-acc" id="calcOrder" type="button">Отправить расчёт<svg><use href="#i-arrow"/></svg></button>
+          <a class="btn btn-inv" href="tel:+79851458608" aria-label="Позвонить"><svg><use href="#i-phone"/></svg></a>
+        </div>
+        <p class="calc-disc">Это оценка «от». Точная смета — после фото или осмотра, до начала работ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОРЯДОК -->
+<section id="process" class="sec">
+  <div class="container">
+    <div class="proc-grid">
+      <div class="proc-left reveal">
+        <p class="eyebrow"><b>03</b> Регламент</p>
+        <h2>Пять шагов от звонка до сдачи</h2>
+        <p class="lead">Смета — до старта. Доступ — до спуска. Результат — в фото. Вы всегда знаете, что происходит на объекте.</p>
+        <a class="btn btn-ghost" href="tel:+79851458608"><svg><use href="#i-phone"/></svg>Обсудить объект</a>
+        <p class="proc-note">Регламент ЭА-05 · лист 1/1</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step-num">01</span><div><h3>Заявка</h3><p>Звонок, WhatsApp или форма. Уточняем задачу, адрес, высоту и сроки. Фото объекта ускорит расчёт.</p><span class="step-tag">5 минут</span></div></div>
+        <div class="step reveal"><span class="step-num">02</span><div><h3>Оценка и смета</h3><p>Считаем по фото или выезжаем на осмотр. Фиксируем стоимость и объём до начала работ.</p><span class="step-tag">в день обращения</span></div></div>
+        <div class="step reveal"><span class="step-num">03</span><div><h3>Подготовка</h3><p>Снаряжение и инструмент под задачу, точки крепления, доступ к крыше, наряд-допуск на высотные работы.</p><span class="step-tag">СИЗ · 2 линии</span></div></div>
+        <div class="step reveal"><span class="step-num">04</span><div><h3>Работы</h3><p>Звено из двух альпинистов, рабочая и страховочная верёвки. Держим связь, присылаем промежуточные фото.</p><span class="step-tag">смена 8 часов</span></div></div>
+        <div class="step reveal"><span class="step-num">05</span><div><h3>Сдача</h3><p>Убираем за собой, показываем «до / после», принимаем работу вместе с вами.</p><span class="step-tag">фотоотчёт</span></div></div>
+      </div>
+    </div>
+    <div class="safety">
+      <div class="safe reveal"><i>С-01</i><b>Две независимые линии</b><p>Рабочая и страховочная верёвки на независимых точках крепления. Всегда.</p></div>
+      <div class="safe reveal"><i>С-02</i><b>Наряд-допуск</b><p>Высотные работы — по наряду-допуску, с ограждением опасной зоны внизу.</p></div>
+      <div class="safe reveal"><i>С-03</i><b>Промышленные СИЗ</b><p>Каска, привязь, спусковые и страховочные устройства. Осмотр перед каждым спуском.</p></div>
+      <div class="safe reveal"><i>С-04</i><b>Электрика по правилам</b><p>Отключение линии перед работой, диэлектрический инструмент, проверка напряжения.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ГЕОГРАФИЯ -->
+<section id="geo" class="sec">
+  <div class="container">
+    <div class="geo-grid">
+      <div class="geo-map reveal">
+        <svg viewBox="0 0 400 400" role="img" aria-label="Схема зоны обслуживания: Москва и Подмосковье">
+          <g stroke="#151412" stroke-width="0.6" opacity="0.28">
+            <line x1="200" y1="30" x2="200" y2="370"/><line x1="30" y1="200" x2="370" y2="200"/>
+            <line x1="80" y1="80" x2="320" y2="320"/><line x1="320" y1="80" x2="80" y2="320"/>
+          </g>
+          <circle cx="200" cy="200" r="48" fill="none" stroke="#151412" stroke-width="1"/>
+          <circle cx="200" cy="200" r="92" fill="none" stroke="#151412" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"/>
+          <circle cx="200" cy="200" r="146" fill="none" stroke="#B23507" stroke-width="1.2" stroke-dasharray="10 7"/>
+          <circle cx="200" cy="200" r="4" fill="#E8490F"/>
+          <g font-family="JetBrains Mono,monospace" font-size="9" fill="#6C675E" letter-spacing="1.2">
+            <text x="208" y="216">ЦАО</text>
+            <text x="200" y="142" text-anchor="middle">САДОВОЕ</text>
+            <text x="200" y="98" text-anchor="middle">ТТК</text>
+            <text x="200" y="44" text-anchor="middle" fill="#B23507">МКАД</text>
+          </g>
+          <line x1="304" y1="96" x2="352" y2="56" stroke="#151412" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.6"/>
+          <circle cx="356" cy="52" r="4" fill="none" stroke="#E8490F" stroke-width="1.4"/>
+          <text x="356" y="36" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9.5" fill="#B23507" letter-spacing="1.2">МО*</text>
+          <text x="200" y="386" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#6C675E" letter-spacing="1.2">* ПО ПРЕДВАРИТЕЛЬНОЙ ДОГОВОРЁННОСТИ</text>
+        </svg>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow"><b>04</b> Зона работ</p>
+        <h2>Москва — весь город.<br>Подмосковье — по договорённости.</h2>
+        <p class="lead">Все округа Москвы, включая Зеленоград и ТиНАО. Выезд за МКАД согласуем заранее: адрес, дату и состав звена.</p>
+        <div class="districts">
+          <span class="dchip">ЦАО</span><span class="dchip">САО</span><span class="dchip">СВАО</span><span class="dchip">ВАО</span><span class="dchip">ЮВАО</span><span class="dchip">ЮАО</span><span class="dchip">ЮЗАО</span><span class="dchip">ЗАО</span><span class="dchip">СЗАО</span><span class="dchip">Зеленоград</span><span class="dchip">ТиНАО</span>
+        </div>
+        <p class="geo-note"><b>За МКАД</b> — позвоните и назовите адрес: сразу скажем, когда сможем приехать и что понадобится на объекте.</p>
+        <a class="btn btn-ghost" href="tel:+79851458608"><svg><use href="#i-phone"/></svg>Уточнить выезд</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow"><b>05</b> Вопросы</p>
+      <h2>Перед заказом</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span class="fq-n">Q1</span><span class="fq-t">Сколько стоит смена и что в неё входит?</span><span class="fq-x"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><div class="faq-a-in"><p>Смена звена — <b>8 часов, от 15 000 ₽</b>. Внутри: работа двух альпинистов, всё снаряжение, страховка и инструмент. Материалы считаются отдельно. Точную смету называем до начала работ.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span class="fq-n">Q2</span><span class="fq-t">Почему цена «от»?</span><span class="fq-x"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><div class="faq-a-in"><p>Цена зависит от объёма, сложности доступа, высоты и срочности. <b>Пришлите фото объекта в WhatsApp</b> — назовём точную сумму, и она не изменится в процессе.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span class="fq-n">Q3</span><span class="fq-t">Нужны ли леса, вышка или доступ с крыши?</span><span class="fq-x"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><div class="faq-a-in"><p>Нет — работаем <b>канатным доступом</b>. Это дешевле и быстрее лесов и автовышки. Нужны только надёжные точки крепления: организуем сами, согласовав доступ к крыше или техэтажам.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span class="fq-n">Q4</span><span class="fq-t">Работаете зимой?</span><span class="fq-x"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><div class="faq-a-in"><p>Да. Чистка снега и наледи — зимний профиль, такие заявки берём в приоритет. Герметизация и покраска зависят от погоды и материалов — при заявке честно скажем, что можно сделать сейчас.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span class="fq-n">Q5</span><span class="fq-t">Какой график и как быстро выедете?</span><span class="fq-x"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><div class="faq-a-in"><p>Базовый график — <b>2/2</b>, по договорённости работаем <b>без выходных</b>. Срочные заявки — снег на кровле, протечки швов — стараемся брать в день обращения. Быстрее всего — звонок.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span class="fq-n">Q6</span><span class="fq-t">Как оформляется заказ и оплата?</span><span class="fq-x"><svg><use href="#i-plus"/></svg></span></button><div class="faq-a"><div class="faq-a-in"><p>Сейчас мы оформляем ИП, поэтому условия оплаты и документы <b>согласуем заранее по телефону</b> — до начала работ. Смета фиксируется, объём и стоимость в процессе не меняются.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts" class="sec">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="eyebrow"><b>06</b> Контакты</p>
+        <h2>Обсудим ваш объект</h2>
+        <p class="lead">По фото посчитаем смету, по телефону договоримся о выезде. Срочное — звоните, не пишите.</p>
+        <a class="c-phone" href="tel:+79851458608">+7 985 145-86-08</a>
+        <div class="c-rows">
+          <div class="c-row"><span class="cl">Почта</span><span class="cv"><a href="mailto:prokin.k@mail.ru">prokin.k@mail.ru</a></span></div>
+          <div class="c-row"><span class="cl">График</span><span class="cv">2/2 · по договорённости — без выходных</span></div>
+          <div class="c-row"><span class="cl">Зона</span><span class="cv">Москва · МО по договорённости</span></div>
+          <div class="c-row"><span class="cl">Смена</span><span class="cv">8 часов · от 15 000 ₽</span></div>
+        </div>
+        <p class="c-note">Удобнее в мессенджере — напишите в WhatsApp и приложите фото объекта: смета будет точнее и быстрее.</p>
+        <a class="btn btn-ghost c-wa" href="https://wa.me/79851458608?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B2%D1%8B%D1%81%D0%BE%D1%82%D0%BD%D1%8B%D0%B5%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%C2%AB%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%90%D0%BB%D1%8C%D0%BF%C2%BB." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+      </div>
+      <div class="form-shell reveal" id="contactShell">
+        <div class="form-head">Заявка на расчёт <span>бесплатно</span></div>
+        <form class="lead-form" novalidate>
+          <div class="f-two">
+            <div class="field"><label for="cName">Имя</label><input id="cName" class="f-name" type="text" placeholder="Как к вам обращаться" autocomplete="name"><div class="f-err"></div></div>
+            <div class="field"><label for="cPhone">Телефон</label><input id="cPhone" class="f-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"><div class="f-err"></div></div>
+          </div>
+          <div class="field"><label for="cService">Услуга</label><select id="cService" class="service-select"></select><div class="f-err"></div></div>
+          <div class="field"><label for="cMsg">Задача / адрес / высота</label><textarea id="cMsg" class="f-msg" rows="3" placeholder="Например: герметизация швов, 9 этаж, панельный дом, ЮЗАО"></textarea><div class="f-err"></div></div>
+          <div class="field">
+            <label class="consent"><input type="checkbox" class="f-consent"><span class="box"><svg><use href="#i-check"/></svg></span><span class="c-text">Согласен на обработку персональных данных — используем только для связи по заявке.</span></label>
+            <div class="f-err"></div>
+          </div>
+          <button class="btn submit-btn" type="submit"><span class="sb-spin"></span><span class="sb-label">Получить смету</span></button>
+        </form>
+        <div class="form-success">
+          <div class="ok-mark"><svg><use href="#i-check"/></svg></div>
+          <h3>Заявка <span class="order-num mono"></span> готова</h3>
+          <p>Отправьте её нам удобным способом — получим детали мгновенно и вернёмся со сметой.</p>
+          <div class="order-summary"></div>
+          <div class="success-actions">
+            <a class="btn btn-ok wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+            <a class="btn btn-ghost" href="tel:+79851458608"><svg><use href="#i-phone"/></svg>Позвонить сейчас</a>
+            <button class="btn btn-ghost btn-copy" type="button"><svg><use href="#i-copy"/></svg>Скопировать текст заявки</button>
+          </div>
+          <button class="link-again" type="button">← новая заявка</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#hero" style="color:var(--paper)">
+          <svg class="logo-mark" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" fill="#F3F1EB"/><path d="M15 4 7.5 15H12l-1.3 8 8.8-12H14l2-7z" fill="#E8490F"/></svg>
+          <span class="logo-word">ЭЛЕКТРО<b style="color:var(--accD)">АЛЬП</b></span>
+        </a>
+        <p>Высотные работы канатным доступом, электромонтаж и такелаж в Москве. Смена звена 8 часов — от 15 000 ₽.</p>
+      </div>
+      <div>
+        <div class="foot-h">Разделы</div>
+        <ul class="foot-list">
+          <li><a href="#uslugi">Услуги</a></li><li><a href="#ceny">Цены и расчёт</a></li><li><a href="#process">Порядок работ</a></li><li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Работы</div>
+        <ul class="foot-list">
+          <li><a href="#uslugi">Герметизация швов</a></li><li><a href="#uslugi">Чистка снега</a></li><li><a href="#uslugi">Электромонтаж</a></li><li><a href="#uslugi">Кондиционеры</a></li><li><a href="#uslugi">Такелаж</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">Связь</div>
+        <ul class="foot-list">
+          <li><a class="mono" href="tel:+79851458608">+7 985 145-86-08</a></li>
+          <li><a class="mono" href="mailto:prokin.k@mail.ru">prokin.k@mail.ru</a></li>
+          <li><span>2/2 · 7 дней по договорённости</span></li>
+          <li><span>Москва · МО по договорённости</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> ЭлектроАльп · высота — наша рабочая площадка</span>
+      <span class="foot-tag">концепт · v2.1</span>
+    </div>
+  </div>
+</footer>
+
+<!-- МОДАЛКА -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="form-shell" id="modalShell">
+    <div class="form-head"><span id="modalTitle" style="color:var(--ink)">Заявка на работы</span><button id="modalClose" type="button" aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
+    <form class="lead-form" novalidate>
+      <div class="field"><label for="mName">Имя</label><input id="mName" class="f-name" type="text" placeholder="Как к вам обращаться" autocomplete="name"><div class="f-err"></div></div>
+      <div class="field"><label for="mPhone">Телефон</label><input id="mPhone" class="f-phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"><div class="f-err"></div></div>
+      <div class="field"><label for="mService">Услуга</label><select id="mService" class="service-select"></select><div class="f-err"></div></div>
+      <div class="field"><label for="mComment">Комментарий</label><textarea id="mComment" class="f-msg" rows="3" placeholder="Адрес, высота, задача — или готовый расчёт"></textarea><div class="f-err"></div></div>
+      <div class="field">
+        <label class="consent"><input type="checkbox" class="f-consent"><span class="box"><svg><use href="#i-check"/></svg></span><span class="c-text">Согласен на обработку персональных данных.</span></label>
+        <div class="f-err"></div>
+      </div>
+      <button class="btn submit-btn" type="submit"><span class="sb-spin"></span><span class="sb-label">Отправить заявку</span></button>
+    </form>
+    <div class="form-success">
+      <div class="ok-mark"><svg><use href="#i-check"/></svg></div>
+      <h3>Заявка <span class="order-num mono"></span> готова</h3>
+      <p>Отправьте её нам удобным способом — так мы получим детали мгновенно.</p>
+      <div class="order-summary"></div>
+      <div class="success-actions">
+        <a class="btn btn-ok wa-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Отправить в WhatsApp</a>
+        <a class="btn btn-ghost" href="tel:+79851458608"><svg><use href="#i-phone"/></svg>Позвонить сейчас</a>
+        <button class="btn btn-ghost btn-copy" type="button"><svg><use href="#i-copy"/></svg>Скопировать текст заявки</button>
+      </div>
+      <button class="link-again" type="button">← новая заявка</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div style="position:fixed;bottom:0;left:0;right:0;background:#E8490F;color:#fff;padding:14px;text-align:center;font:600 14px Inter,sans-serif;z-index:200">Для расчёта и заявки нужен JavaScript. Или позвоните: <a href="tel:+79851458608">+7 985 145-86-08</a></div></noscript>
+
+<script>
+(function(){
+"use strict";
+var reduced=false;
+try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function $(s){return document.querySelector(s);}
+function $(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmt(n){return Math.round(n).toLocaleString("ru-RU");}
+function safe(fn){try{fn();}catch(e){document.documentElement.classList.add("show-all");if(window.console)console.warn(e);}}
+
+/* 1 — появление контента (со страховкой, чтобы ничего не осталось скрытым) */
+safe(function(){
+  var els=$(".reveal");
+  if(reduced||!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});
+  },{threshold:0,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(function(el){el.classList.add("pre");io.observe(el);});
+  function sweep(){
+    els.forEach(function(el){
+      if(el.classList.contains("in"))return;
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight&&r.bottom>0){el.classList.add("in");io.unobserve(el);}
+    });
+  }
+  setTimeout(sweep,1400);setTimeout(sweep,3200);
+  window.addEventListener("error",function(){document.documentElement.classList.add("show-all");});
+});
+
+/* данные */
+var SERVICES=[
+  {id:"rope",cat:"Высотные",cats:["vysota"],title:"Канатный доступ — все виды высотных работ",desc:"Любая точка фасада, крыши и конструкций без лесов и вышек. Две независимые линии страховки.",hint:"Универсальная смена: доступ + работы по задаче. Опишите объект — подберём снаряжение."},
+  {id:"seal",cat:"Фасад",cats:["fasad"],title:"Герметизация межпанельных швов",desc:"Вскрытие шва, утеплитель, герметик по технологии «тёплый шов». Уходят протечки и промерзания.",hint:"Материалы (герметик, утеплитель) — отдельно, по метражу швов."},
+  {id:"plaster",cat:"Фасад",cats:["fasad"],title:"Штукатурка фасадов",desc:"Ремонт и выравнивание фасадных участков, откосов и труднодоступных зон на любой высоте.",hint:"Объём считаем по м²: пришлите фото повреждений — оценим точнее."},
+  {id:"paint",cat:"Фасад",cats:["fasad"],title:"Покраска на высоте",desc:"Фасады, металлоконструкции, трубы и мачты. Краскопульт или валик, поможем с материалами.",hint:"Краска и грунт — отдельно. Работаем по погодным условиям."},
+  {id:"wash",cat:"Фасад",cats:["fasad"],title:"Мойка фасадов и окон",desc:"Витрины, остекление, композит, вывески. Послестроительная мойка после монтажа.",hint:"Большие площади стекла считаем по м² — уточним при заявке."},
+  {id:"electro",cat:"Электрика",cats:["electro"],title:"Электромонтаж",desc:"Линии, щиты, архитектурная и рекламная подсветка на высоте. Отключение линии перед работой.",hint:"Кабель, автоматы, светильники — материалы отдельно, по спецификации."},
+  {id:"ac",cat:"Электрика",cats:["electro","rigging"],title:"Монтаж / демонтаж кондиционеров",desc:"Внешние блоки на фасадах любой этажности: кронштейны, трасса, вакуумирование, пуск.",hint:"Трасса, кронштейны и фреон — отдельно. Демонтаж дешевле монтажа."},
+  {id:"rigging",cat:"Такелаж",cats:["vysota","rigging"],title:"Такелажные работы",desc:"Перемещение и подъём тяжёлых грузов: полиспасты, страховка, точный расчёт оснастки.",hint:"Укажите вес и габарит груза — от этого зависит оснастка и состав звена."},
+  {id:"steel",cat:"Монтаж",cats:["rigging"],title:"Монтаж металлоконструкций",desc:"Фермы, площадки, лестницы, кронштейны и закладные на высоте. Сборка и крепление по месту.",hint:"Металл и крепёж — по спецификации отдельно. Нужен чертёж или эскиз."},
+  {id:"oversize",cat:"Такелаж",cats:["vysota","rigging"],title:"Подъём негабаритных грузов",desc:"То, что не проходит в лифт и лестницу: стёкла, блоки, ёмкости, мебель — поднимаем по фасаду.",hint:"Назовите вес, габариты и этаж — подберём схему подъёма и страховки."},
+  {id:"silo",cat:"Промышленные",cats:["industrial"],title:"Чистка силосов",desc:"Очистка силосов, бункеров и ёмкостей от налипшего материала — канатным доступом, без разборки.",hint:"Промобъект: согласуем допуск и режим остановки оборудования."},
+  {id:"ahp",cat:"Промышленные",cats:["industrial"],title:"АХП — антикоррозийная химическая защита",desc:"Антикоррозийная и химическая защита поверхностей и металлоконструкций на высоте и промобъектах.",hint:"Составы и систему покрытия подбираем под среду объекта — уточним по телефону."},
+  {id:"snow",cat:"Зимнее",cats:["season"],title:"Чистка снега и наледи с крыш",desc:"Сброс снежных шапок и сосулек, ограждение опасной зоны. Зимой — приоритет срочным заявкам.",hint:"Срочные зимние заявки берём в приоритет, часто — в день обращения."},
+  {id:"complex",cat:"Комплекс",cats:["vysota","fasad","rigging"],title:"Комплекс: высотка + электрика",desc:"Несколько задач за один выезд: подсветка + герметизация + мойка. Экономит смены.",hint:"Комплекс за один выезд выгоднее отдельных заявок. Перечислите всё, что нужно."}
+];
+var CATS=[{id:"all",label:"Все"},{id:"vysota",label:"Высотные"},{id:"fasad",label:"Фасад"},{id:"electro",label:"Электрика"},{id:"rigging",label:"Такелаж и монтаж"},{id:"industrial",label:"Промышленные"},{id:"season",label:"Зимнее"}];
+var BASE=15000,WA="https://wa.me/79851458608?text=";
+function svcById(id){for(var i=0;i<SERVICES.length;i++)if(SERVICES[i].id===id)return SERVICES[i];return null;}
+function countCat(id){if(id==="all")return SERVICES.length;return SERVICES.filter(function(s){return s.cats.indexOf(id)>-1;}).length;}
+
+/* 2 — реестр работ */
+safe(function(){
+  var list=$("#svcList"),tabs=$("#svcTabs");
+  tabs.innerHTML=CATS.map(function(c,i){
+    return '<button class="tab'+(i===0?" active":"")+'" role="tab" aria-selected="'+(i===0)+'" data-cat="'+c.id+'" type="button">'+c.label+"<small>"+countCat(c.id)+"</small></button>";
+  }).join("");
+  function render(cat){
+    var items=cat==="all"?SERVICES:SERVICES.filter(function(s){return s.cats.indexOf(cat)>-1;});
+    list.innerHTML=items.map(function(s,i){
+      var n=("0"+(SERVICES.indexOf(s)+1)).slice(-2);
+      return '<button class="svc-row" type="button" data-order data-service="'+s.id+'" style="animation-delay:'+Math.min(i*30,270)+'ms">'
+        +'<span class="svc-num">'+n+'</span>'
+        +'<span class="svc-main"><b>'+s.title+'</b><small>'+s.desc+'</small></span>'
+        +'<span class="svc-cat">'+s.cat+'</span>'
+        +'<span class="svc-price">от 15 000 ₽<small>смена · 8 ч</small></span>'
+        +'<span class="svc-arrow"><svg><use href="#i-arrow"/></svg></span></button>';
+    }).join("");
+  }
+  tabs.addEventListener("click",function(e){
+    var t=e.target.closest(".tab");if(!t)return;
+    $(".tab").forEach(function(b){b.classList.toggle("active",b===t);b.setAttribute("aria-selected",b===t);});
+    render(t.dataset.cat);
+  });
+  render("all");
+});
+
+/* 3 — селекты услуг */
+safe(function(){
+  var opts=SERVICES.map(function(s){return '<option value="'+s.id+'">'+s.title+"</option>";}).join("")+'<option value="other">Другое / пока не знаю</option>';
+  $(".service-select").forEach(function(sel){sel.innerHTML=opts;});
+  $("#calcService").value="seal";
+});
+
+/* 4 — калькулятор */
+var calcState={n:1,total:BASE};
+safe(function(){
+  var range=$("#calcRange"),out=$("#calcShiftVal"),minus=$("#stepMinus"),plus=$("#stepPlus"),
+      tglU=$("#tglUrgent"),tglMO=$("#tglMO"),hint=$("#calcHint"),rows=$("#calcRows"),
+      totalEl=$("#calcTotal"),hourEl=$("#calcHour"),svcSel=$("#calcService");
+  var shown=BASE,raf=0;
+  function tween(target){
+    if(reduced){shown=target;totalEl.textContent="от "+fmt(target)+" ₽";return;}
+    cancelAnimationFrame(raf);
+    var from=shown,t0=performance.now();
+    (function step(t){
+      var k=Math.min(1,(t-t0)/320),e=1-Math.pow(1-k,3);
+      shown=from+(target-from)*e;
+      totalEl.textContent="от "+fmt(shown)+" ₽";
+      if(k<1)raf=requestAnimationFrame(step);else shown=target;
+    })(t0);
+  }
+  function update(){
+    var n=parseInt(range.value,10)||1,base=n*BASE,urg=tglU.checked?Math.round(base*.2):0,total=base+urg;
+    calcState={n:n,total:total,urg:urg,mo:tglMO.checked,svc:svcById(svcSel.value)};
+    out.textContent=n;minus.disabled=n<=1;plus.disabled=n>=7;
+    range.style.setProperty("--p",((n-1)/6*100)+"%");
+    var s=calcState.svc;
+    hint.innerHTML="<b>→</b> "+(s?s.hint:"Опишите задачу — подскажем, как считать.");
+    var html='<div><span>Смена 8 ч × '+n+' · звено 2 чел</span><b>'+fmt(base)+' ₽</b></div>';
+    if(urg)html+='<div><span>Срочность / ночь +20% (оценка)</span><b>+'+fmt(urg)+' ₽</b></div>';
+    if(tglMO.checked)html+='<div><span>Выезд за МКАД</span><b>по договорённости</b></div>';
+    html+='<div><span>Снаряжение и страховка</span><b>включено</b></div>';
+    rows.innerHTML=html;
+    hourEl.textContent="≈ "+fmt(total/(n*8))+" ₽/час";
+    tween(total);
+  }
+  range.addEventListener("input",update);
+  minus.addEventListener("click",function(){range.value=Math.max(1,parseInt(range.value,10)-1);update();});
+  plus.addEventListener("click",function(){range.value=Math.min(7,parseInt(range.value,10)+1);update();});
+  tglU.addEventListener("change",update);
+  tglMO.addEventListener("change",update);
+  svcSel.addEventListener("change",update);
+  $("#calcOrder").addEventListener("click",function(){
+    var st=calcState,title=st.svc?st.svc.title:"Другое";
+    var comment="Расчёт с сайта: "+title+"; смен: "+st.n+" по 8 ч; срочность: "+(st.urg?"да":"нет")+"; Подмосковье: "+(st.mo?"да":"нет")+"; предварительно от "+fmt(st.total)+" ₽.";
+    openModal(st.svc?st.svc.id:"other",comment);
+  });
+  update();
+});
+
+/* 5 — модальная заявка */
+var modal=$("#modal"),modalShell=$("#modalShell"),lastFocus=null;
+function resetShell(shell){
+  shell.classList.remove("sent");
+  var form=shell.querySelector(".lead-form");form.reset();
+  var btn=form.querySelector(".submit-btn");
+  btn.disabled=false;btn.classList.remove("loading");
+  if(btn.dataset.label)btn.querySelector(".sb-label").textContent=btn.dataset.label;
+  $(".field.err").forEach(function(f){if(shell.contains(f))f.classList.remove("err");});
+}
+function openModal(serviceId,comment){
+  if(modalShell.classList.contains("sent"))resetShell(modalShell);
+  modalShell.querySelector(".service-select").value=svcById(serviceId)?serviceId:"other";
+  $("#mComment").value=comment||"";
+  lastFocus=document.activeElement;
+  modal.classList.add("open");
+  document.body.classList.add("locked");
+  closeMenu();
+  setTimeout(function(){$("#mName").focus();},90);
+}
+function closeModal(){
+  modal.classList.remove("open");
+  if(!document.body.classList.contains("menu-open"))document.body.classList.remove("locked");
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+safe(function(){
+  $("#modalClose").addEventListener("click",closeModal);
+  modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
+  document.addEventListener("click",function(e){
+    var o=e.target.closest?e.target.closest("[data-order]"):null;
+    if(o)openModal(o.dataset.service||"other","");
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){if(modal.classList.contains("open"))closeModal();else closeMenu();}
+    if(e.key==="Tab"&&modal.classList.contains("open")){
+      var f=$("#modal a[href],#modal button:not([disabled]),#modal input,#modal select,#modal textarea").filter(function(el){return el.offsetParent!==null;});
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+});
+
+/* 6 — формы, маска телефона, отправка в WhatsApp */
+var toastTimer=0;
+function toast(msg){
+  var t=$("#toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+function copyText(text){
+  function done(ok){toast(ok?"Текст заявки скопирован":"Не удалось скопировать — выделите текст вручную");}
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      var ok=document.execCommand("copy");document.body.removeChild(ta);done(ok);
+    }catch(e){done(false);}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},fallback);}
+  else fallback();
+}
+function maskPhone(v){
+  var d=v.replace(/\D/g,"");
+  if(d[0]==="8")d="7"+d.slice(1);
+  if(d[0]==="9")d="7"+d;
+  d=d.slice(0,11);
+  if(!d)return"";
+  var r=d.slice(1),s="+7";
+  if(r.length)s+=" ("+r.substring(0,3);
+  if(r.length>=4)s+=") "+r.substring(3,6);else if(r.length===3)s+=")";
+  if(r.length>=7)s+="-"+r.substring(6,8);
+  if(r.length>=9)s+="-"+r.substring(8,10);
+  return s;
+}
+function setErr(input,msg){
+  var f=input.closest(".field");if(!f)return;
+  f.classList.add("err");
+  var e=f.querySelector(".f-err");if(e)e.textContent=msg;
+}
+function clearErr(input){var f=input.closest(".field");if(f)f.classList.remove("err");}
+safe(function(){
+  $(".f-phone").forEach(function(inp){inp.addEventListener("input",function(){inp.value=maskPhone(inp.value);clearErr(inp);});});
+  $(".f-name,.f-msg,.service-select").forEach(function(inp){inp.addEventListener("input",function(){clearErr(inp);});});
+  $(".f-consent").forEach(function(inp){inp.addEventListener("change",function(){clearErr(inp);});});
+  $(".lead-form").forEach(function(form){
+    var btn=form.querySelector(".submit-btn");
+    btn.dataset.label=btn.querySelector(".sb-label").textContent;
+    form.addEventListener("submit",function(e){
+      e.preventDefault();
+      var name=form.querySelector(".f-name"),phone=form.querySelector(".f-phone"),
+          sel=form.querySelector(".service-select"),msg=form.querySelector(".f-msg"),
+          consent=form.querySelector(".f-consent"),ok=true;
+      if(name.value.trim().length<2){setErr(name,"Как к вам обращаться?");ok=false;}
+      var digits=phone.value.replace(/\D/g,"");
+      if(digits.length!==11||digits[0]!=="7"){setErr(phone,"Нужны 11 цифр номера");ok=false;}
+      if(!consent.checked){setErr(consent,"Отметьте согласие — иначе не сможем перезвонить");ok=false;}
+      if(!ok){var fe=form.querySelector(".field.err input");if(fe)fe.focus();return;}
+      btn.disabled=true;btn.classList.add("loading");
+      btn.querySelector(".sb-label").textContent="Собираем заявку…";
+      var shell=form.closest(".form-shell");
+      setTimeout(function(){
+        var num="ЭА-"+Math.floor(1000+Math.random()*9000);
+        var svc=svcById(sel.value),svcTitle=svc?svc.title:"Другое / комплекс";
+        var comment=msg.value.trim();
+        var lines=["Заявка "+num+" с сайта ЭлектроАльп","Услуга: "+svcTitle,"Имя: "+name.value.trim(),"Телефон: "+phone.value];
+        if(comment)lines.push("Комментарий: "+comment);
+        var text=lines.join("\n");
+        shell.querySelector(".order-num").textContent=num;
+        var sum='<div><span>Услуга</span><b>'+esc(svcTitle)+'</b></div><div><span>Имя</span><b>'+esc(name.value.trim())+'</b></div><div><span>Телефон</span><b>'+esc(phone.value)+'</b></div>';
+        if(comment)sum+='<div><span>Задача</span><b>'+esc(comment)+'</b></div>';
+        shell.querySelector(".order-summary").innerHTML=sum;
+        shell.querySelector(".wa-link").href=WA+encodeURIComponent(text);
+        shell.querySelector(".btn-copy").dataset.copy=text;
+        shell.classList.add("sent");
+        btn.disabled=false;btn.classList.remove("loading");
+        btn.querySelector(".sb-label").textContent=btn.dataset.label;
+      },600);
+    });
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest)return;
+    var cp=e.target.closest(".btn-copy");
+    if(cp){copyText(cp.dataset.copy||"");return;}
+    var again=e.target.closest(".link-again");
+    if(again)resetShell(again.closest(".form-shell"));
+  });
+});
+
+/* 7 — вопросы */
+safe(function(){
+  $(".faq-item").forEach(function(item){
+    item.querySelector(".faq-q").addEventListener("click",function(){
+      var open=item.classList.contains("open");
+      $(".faq-item.open").forEach(function(o){o.classList.remove("open");o.querySelector(".faq-q").setAttribute("aria-expanded","false");});
+      if(!open){item.classList.add("open");item.querySelector(".faq-q").setAttribute("aria-expanded","true");}
+    });
+  });
+});
+
+/* 8 — мобильное меню */
+function closeMenu(){
+  document.body.classList.remove("menu-open");
+  $("#burger").setAttribute("aria-expanded","false");
+  if(!modal.classList.contains("open"))document.body.classList.remove("locked");
+}
+safe(function(){
+  $("#burger").addEventListener("click",function(){
+    var open=document.body.classList.toggle("menu-open");
+    this.setAttribute("aria-expanded",open);
+    document.body.classList.toggle("locked",open||modal.classList.contains("open"));
+  });
+  $("#mnav a").forEach(function(a){a.addEventListener("click",closeMenu);});
+  window.addEventListener("resize",function(){if(window.innerWidth>900)closeMenu();});
+});
+
+/* 9 — активный раздел + прогресс чтения */
+safe(function(){
+  var links=$(".nav-link"),ids=["uslugi","ceny","process","geo","faq","contacts"],progress=$("#progress"),ticking=false;
+  function update(){
+    var y=window.scrollY||window.pageYOffset||0,pos=y+130,current="";
+    ids.forEach(function(id){
+      var s=document.getElementById(id);
+      if(s&&s.offsetTop<=pos)current=id;
+    });
+    links.forEach(function(l){l.classList.toggle("active",l.dataset.target===current);});
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?Math.min(100,y/max*100):0)+"%";
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
+  window.addEventListener("resize",function(){if(!ticking){ticking=true;requestAnimationFrame(update);}});
+  update();
+});
+
+/* 10 — мелочи */
+safe(function(){$("#year").textContent=new Date().getFullYear();});
+})();
+</script>
+</body>
+</html>
